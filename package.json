@@ -1,0 +1,19 @@
+{
+  "name": "web3",
+  "version": "0.0.1",
+  "description": "simple web3 app using Vite and Web3.js",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["crypto", "web3", "ethereum", "dapp"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "vite": "^8.0.3",
+    "web3": "^4.16.0"
+  }
+}

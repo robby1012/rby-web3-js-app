@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Rates</title>
+  <link rel="stylesheet" href="rates.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-link">Wallet</a>
+      <a href="rates.html" class="nav-link active">Rates</a>
+    </nav>
+
+    <h1>Crypto Rates</h1>
+
+    <div class="controls">
+      <div class="search-box">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search coins…"
+          autocomplete="off"
+        />
+      </div>
+      <div class="control-group">
+        <select id="currency-select">
+          <option value="usd">USD ($)</option>
+          <option value="eur">EUR (€)</option>
+          <option value="gbp">GBP (£)</option>
+          <option value="jpy">JPY (¥)</option>
+          <option value="btc">BTC (₿)</option>
+        </select>
+        <select id="sort-select">
+          <option value="market_cap_desc">Market Cap ↓</option>
+          <option value="market_cap_asc">Market Cap ↑</option>
+          <option value="price_desc">Price ↓</option>
+          <option value="price_asc">Price ↑</option>
+          <option value="change_desc">24h Change ↓</option>
+          <option value="change_asc">24h Change ↑</option>
+        </select>
+        <button id="refresh-btn" class="btn btn-secondary" title="Refresh">↻</button>
+      </div>
+    </div>
+
+    <p class="last-updated" id="last-updated"></p>
+
+    <label class="auto-refresh">
+      <input type="checkbox" id="auto-refresh-toggle" checked />
+      Auto-refresh every 30s
+    </label>
+
+    <div id="loading" class="loading">
+      <div class="spinner-large"></div>
+      <p>Loading rates…</p>
+    </div>
+
+    <p id="error-msg" class="error hidden"></p>
+
+    <div class="table-wrapper hidden" id="table-wrapper">
+      <table id="rates-table">
+        <thead>
+          <tr>
+            <th class="col-rank">#</th>
+            <th class="col-name">Coin</th>
+            <th class="col-price">Price</th>
+            <th class="col-change">24h %</th>
+            <th class="col-high">24h High</th>
+            <th class="col-low">24h Low</th>
+            <th class="col-mcap">Market Cap</th>
+            <th class="col-sparkline">7d Chart</th>
+          </tr>
+        </thead>
+        <tbody id="rates-body"></tbody>
+      </table>
+    </div>
+
+    <div class="pagination hidden" id="pagination">
+      <button id="prev-btn" class="btn btn-secondary" disabled>← Prev</button>
+      <span id="page-info">Page 1</span>
+      <button id="next-btn" class="btn btn-secondary">Next →</button>
+    </div>
+  </div>
+
+  <script type="module" src="rates.js"></script>
+</body>
+</html>

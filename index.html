@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETH Wallet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-link active">Wallet</a>
+      <a href="rates.html" class="nav-link">Rates</a>
+    </nav>
+
+    <h1>ETH Wallet</h1>
+    
+    <section id="connect-section">
+      <button id="connect-btn" class="btn btn-primary">Connect Wallet</button>
+      <p id="connect-error" class="error hidden"></p>
+    </section>
+    
+    <section id="wallet-section" class="hidden">
+      <div class="card">
+        <h2>Account</h2>
+        <p class="mono" id="account-address">—</p>
+        <div class="balance-row">
+          <span>Balance:</span>
+          <span id="account-balance" class="balance">— ETH</span>
+        </div>
+        <button id="refresh-btn" class="btn btn-secondary">Refresh Balance</button>
+      </div>
+      
+      <div class="card">
+        <h2>Receive ETH</h2>
+        <p class="hint">Share your address below to receive ETH:</p>
+        <div class="copy-row">
+          <input id="receive-address" type="text" readonly />
+          <button id="copy-btn" class="btn btn-secondary">Copy</button>
+        </div>
+        <p id="copy-feedback" class="success hidden">Address copied!</p>
+      </div>
+      
+      <div class="card">
+        <h2>Send ETH</h2>
+        <form id="send-form">
+          <label for="to-address">Recipient Address</label>
+          <input
+            id="to-address"
+            type="text"
+            placeholder="0x..."
+            required
+            pattern="^0x[a-fA-F0-9]{40}$"
+          />
+          <label for="send-amount">Amount (ETH)</label>
+          <input
+            id="send-amount"
+            type="number"
+            step="any"
+            min="0"
+            placeholder="0.01"
+            required
+          />
+          <button type="submit" class="btn btn-primary" id="send-btn">Send</button>
+        </form>
+        <div id="tx-status" class="hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2>Recent Transactions</h2>
+        <ul id="tx-list">
+          <li class="hint">No transactions yet.</li>
+        </ul>
+      </div>
+
+      <button id="disconnect-btn" class="btn btn-danger">Disconnect</button>
+    </section>
+
+    <footer id="network-info" class="hidden">
+      <span>Network: <strong id="network-name">—</strong></span>
+      <span>Chain ID: <strong id="chain-id">—</strong></span>
+    </footer>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
